@@ -22,7 +22,7 @@
     <meta name="twitter:description" content="Интерактивная прогулка по офису BLOKS. Разнеси счета по кабинетам, сыграй в покер." />
     <meta name="twitter:image" content="https://iddictive.github.io/bloks-demo/share.jpg" />
     <meta name="twitter:image:alt" content="Холл офиса с неоновой вывеской BLOKS и синей лестницей" />
-    <link rel="stylesheet" href="./menu.c949210aa45dbff8.css" />
+    <link rel="stylesheet" href="./menu.b3a906127bd91eb4.css" />
   </head>
   <body>
     <img src="./menu.265147574589290a.jpg" id="officeCover" alt="" fetchpriority="high" />
@@ -37,7 +37,7 @@
       </div>
       <div class="menu">
         <h1 id="title">До флопа</h1>
-        <p id="intro">Разнесите счета по 12 кабинетам на втором этаже. Включите кофемашину и кулер. Кухня №18 и покерная №19 на втором этаже перед конференц-залом.</p>
+        <p id="intro">Зайдите со двора через чёрную дверь BLOKS и поднимитесь по лестнице на второй этаж. Разнесите счета по 10 кабинетам (201–214), включите кофемашину и кулер на кухне — покерная 209 рядом с залом 208.</p>
         <button id="play" disabled>
           <span id="playLabel" aria-live="polite">Начать смену</span
           ><svg aria-hidden="true" viewBox="0 0 27 24"><path d="M2 12h22m-8-8 8 8-8 8" /></svg>
@@ -49,6 +49,15 @@
               <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" /></svg
             >План этажей
           </button>
+          <div id="menuQuality" role="group" aria-label="Качество графики">
+            <span>Графика</span>
+            <div class="q-row">
+              <button type="button" class="q-btn" data-gpu="low" aria-pressed="false">Низкий</button>
+              <button type="button" class="q-btn" data-gpu="med" aria-pressed="false">Средний</button>
+              <button type="button" class="q-btn" data-gpu="high" aria-pressed="false">Высокий</button>
+              <button type="button" class="q-btn" data-gpu="ultra" aria-pressed="false">Ультра</button>
+            </div>
+          </div>
           <button id="menuSound" aria-pressed="true">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M3 9v6h4l5 5V4L7 9Z" />
@@ -148,7 +157,7 @@
   const label = document.getElementById('playLabel')
   const tools = document.getElementById('menuTools')
   const controls = [play, ...tools.querySelectorAll('button')]
-  const runtime = './game.de8caa902d865df4.js'
+  const runtime = './game.e126b75d213b096d.js'
   let retryAction = null
   let loading = false
   function shortcut(event) {
