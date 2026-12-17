@@ -151,58 +151,7 @@
       </div>
     </section>
     <noscript>Для запуска игры нужен JavaScript.</noscript>
-<script>// Progressive enhancement of the real menu. No user-agent detection or redirect.
-(() => {
-  const play = document.getElementById('play')
-  const label = document.getElementById('playLabel')
-  const tools = document.getElementById('menuTools')
-  const controls = [play, ...tools.querySelectorAll('button')]
-  const runtime = './game.e126b75d213b096d.js'
-  let retryAction = null
-  let loading = false
-  function shortcut(event) {
-    if (loading || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-    const control = { KeyB:'openNotes', KeyL:'openNotes', KeyM:'menuMap', KeyV:'menuSound' }[event.code]
-    const button = control && document.getElementById(control)
-    if (!button || event.target?.closest?.('a, input, textarea, select, [contenteditable]')) return
-    event.preventDefault()
-    button.click()
-  }
-  window.addEventListener('keydown',shortcut)
-  function arm() {
-    loading = false
-    play.disabled = false
-    tools.inert = false
-    for (const e of controls) e.addEventListener('click', begin, { once: true })
-  }
-  function begin(event) {
-    const requested = event.currentTarget === play && retryAction ? retryAction : event.currentTarget
-    retryAction = null
-    loading = true
-    for (const e of controls) e.removeEventListener('click', begin)
-    play.disabled = true
-    tools.inert = true
-    label.textContent = 'Скачиваем игру…'
-    const replay = () => {
-      window.removeEventListener('keydown',shortcut)
-      if (document.hidden && requested === play) return
-      requested.click()
-    }
-    // Listen before loading: cached runtime may run before the next paint.
-    window.addEventListener('bloks:boot-ready', replay, { once: true })
-    const script = document.createElement('script')
-    script.src = runtime
-    script.addEventListener('error', () => {
-      window.removeEventListener('bloks:boot-ready', replay)
-      script.remove()
-      retryAction = requested
-      label.textContent = 'Не загрузилось · Повторить'
-      arm()
-    }, { once: true })
-    document.head.append(script)
-  }
-  arm()
-})()
+<script>(()=>{var L=["low","med","high","ultra"];function M({touch:n,width:a,height:o,gpu:c}){return L.includes(c)?c:n&&Math.min(a,o)<=740?"low":"med"}function E({search:n,storage:a,touch:o,width:c,height:s}){let i=new URLSearchParams(n).get("gpu"),l=null;try{l=a()?.getItem("bloks-gpu-tier")}catch{}return M({touch:o,width:c,height:s,gpu:L.includes(i)?i:l})}(()=>{let n=document.getElementById("play"),a=document.getElementById("playLabel"),o=document.getElementById("menuTools"),c=[n,...o.querySelectorAll("button:not([data-gpu])")],s=[...o.querySelectorAll("button[data-gpu]")],i="./game.999cd493638ecd75.js",l="./game-low.84b334cb0aa98e4c.js",u=null,d=!1;function f(t){if(d||t.repeat||t.altKey||t.ctrlKey||t.metaKey||t.shiftKey)return;let e={KeyB:"openNotes",KeyL:"openNotes",KeyM:"menuMap",KeyV:"menuSound"}[t.code],r=e&&document.getElementById(e);!r||t.target?.closest?.("a, input, textarea, select, [contenteditable]")||(t.preventDefault(),r.click())}window.addEventListener("keydown",f);let y=()=>E({search:window.location.search,storage:()=>localStorage,touch:matchMedia("(pointer:coarse)").matches,width:innerWidth,height:innerHeight});function p(){let t=y();for(let e of s)e.setAttribute("aria-pressed",String(e.dataset.gpu===t))}function g(t){if(d)return;let e=t.currentTarget.dataset.gpu,r=new URL(window.location.href);r.searchParams.set("gpu",e),history.replaceState(history.state,"",r);try{localStorage.setItem("bloks-gpu-tier",e)}catch{}p()}for(let t of s)t.addEventListener("click",g);p();function _(){d=!1,n.disabled=!1,o.inert=!1;for(let t of c)t.addEventListener("click",w,{once:!0})}function w(t){let e=t.currentTarget===n&&u?u:t.currentTarget;u=null,d=!0;for(let h of c)h.removeEventListener("click",w);n.disabled=!0,o.inert=!0,a.textContent="\u0421\u043A\u0430\u0447\u0438\u0432\u0430\u0435\u043C \u0438\u0433\u0440\u0443\u2026";let r=()=>{window.removeEventListener("keydown",f);for(let h of s)h.removeEventListener("click",g);document.hidden&&e===n||e.click()};window.addEventListener("bloks:boot-ready",r,{once:!0});let m=document.createElement("script"),b=y();window.__bloksQuality=b,m.src=b==="low"?l:i,m.addEventListener("error",()=>{window.removeEventListener("bloks:boot-ready",r),m.remove(),u=e,a.textContent="\u041D\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043B\u043E\u0441\u044C \xB7 \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",_()},{once:!0}),document.head.append(m)}_()})();})();
 </script>
   </body>
 </html>
