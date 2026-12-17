@@ -22,7 +22,7 @@
     <meta name="twitter:description" content="Интерактивная прогулка по офису BLOKS. Разнеси счета по кабинетам, сыграй в покер." />
     <meta name="twitter:image" content="https://iddictive.github.io/bloks-demo/share.jpg" />
     <meta name="twitter:image:alt" content="Холл офиса с неоновой вывеской BLOKS и синей лестницей" />
-    <link rel="stylesheet" href="./menu.b3a906127bd91eb4.css" />
+    <link rel="stylesheet" href="./menu.c879922725753324.css" />
   </head>
   <body>
     <img src="./menu.265147574589290a.jpg" id="officeCover" alt="" fetchpriority="high" />
@@ -47,7 +47,7 @@
           <button id="menuMap">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" /></svg
-            >План этажей
+            >План офиса
           </button>
           <div id="menuQuality" role="group" aria-label="Качество графики">
             <span>Графика</span>
@@ -70,7 +70,9 @@
       <div id="keys">
         <span><kbd>WASD</kbd>Идти</span><span><kbd>Shift</kbd>Бежать</span><span><kbd>Мышь</kbd>Обзор</span
         ><span><kbd>E</kbd>Действие</span><span id="touchKeys">Слева ходьба, справа обзор.</span>
-        <a class="skyCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Горизонт: © OpenStreetMap</a>
+        <div class="start-links">
+          <button type="button" id="openCredits" aria-haspopup="dialog" aria-controls="credits">Авторы и лицензии</button>
+        </div>
       </div>
     </section>
     <section id="walk" hidden>
@@ -80,7 +82,7 @@
       </div>
       <div id="tools">
         
-        <button id="mapButton" aria-label="План этажей" title="План этажей"><span class="toolText">План M</span><svg class="compactIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg></button
+        <button id="mapButton" aria-label="План офиса" title="План офиса"><span class="toolText">План M</span><svg class="compactIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg></button
         ><button id="mute">Звук вкл. V</button
         ><button id="pause" aria-label="Пауза" title="Пауза"><span class="toolText">Ⅱ</span><svg class="compactIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
       </div>
@@ -106,7 +108,7 @@
     <section id="plans" hidden role="tabpanel" aria-labelledby="reviewPlan">
       <div id="mapView" tabindex="0" aria-label="Прокручиваемый план двух этажей">
         <div id="mapSheet">
-          <canvas id="map" width="1600" height="886" aria-label="План этажей офиса"></canvas>
+          <canvas id="map" width="1600" height="452" aria-label="План второго этажа офиса"></canvas>
           
         </div>
       </div>
@@ -150,8 +152,225 @@
         </div>
       </div>
     </section>
+    <dialog id="credits" aria-labelledby="creditsTitle">
+      <header id="creditsHeader">
+        <h2 id="creditsTitle">Авторы и лицензии</h2>
+        <form method="dialog"><button type="submit" autofocus>Назад</button></form>
+      </header>
+      <div id="creditsBody"><p>BLOKS — До флопа. Самостоятельная игровая реконструкция, не официальный сайт BLOKS. Название и знак принадлежат их правообладателю; у SVG знака подогнано поле изображения. <a href="https://blokclub.ru/kaliningrad/" aria-label="Источник — BLOKS" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Команда BLOKS: планировка и геометрия офиса, игровые материалы без внешних источников, интерфейс, заставка из 3D-сцены. Шаги, дождь, техника и другие звуки синтезируются в игре; сторонних звуковых записей и музыки нет.</p>
+<h3>Персонажи и объекты</h3>
+<p>Microsoft Rocketbox Avatar Library — © 2020 Microsoft, MIT. Персонажи пересажены в офисные позы, карты и риг адаптированы для веба. <a href="https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9" aria-label="Источник — Microsoft Rocketbox Avatar Library" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Male_Adult_05 — © 2020 Microsoft, Rocketbox, MIT. Оригинальный бородатый персонаж из FBX и текстур; риг пересажен в игровую позу. <a href="https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_05" aria-label="Источник — Male_Adult_05" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Delivery_Male_01 — © 2020 Microsoft, Rocketbox, MIT. Оригинальный персонаж в клетчатой рубашке, адаптирован для сидячей позы. <a href="https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Delivery_Male_01" aria-label="Источник — Delivery_Male_01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Police_Male_07 — © 2020 Microsoft, Rocketbox, MIT. Риг адаптирован для сидячей позы, служебные надписи и эмблемы на одежде убраны. <a href="https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_07" aria-label="Источник — Police_Male_07" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Hand — Realistic — Blender Studio, Human Base Meshes 1.4.1, CC0. Кисть перепозирована, детализирована, окрашена по вершинам. <a href="https://www.blender.org/download/demo-files/#assets" aria-label="Источник — Hand" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>CarConcept — © 2024 Darmstadt Graphics Group GmbH и Eric Chadwick, CC BY 4.0; на основе Free Concept Car 004, Unity Fan (CC0). Подготовлены упрощённые игровые варианты, убраны логотипы Khronos и 3D Commerce. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" aria-label="Источник — CarConcept" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by/4.0/" aria-label="Лицензия — CarConcept" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Free Mazda 6 Sedan 2011 AR/VR, LowPoly 3D Model — 3D_Mill, CC BY 4.0. Адаптированы материалы для игровой сцены. <a href="https://sketchfab.com/3d-models/free-mazda-6-sedan-2011-arvr-lowpoly-3d-model-5742c2b07f224d53916307cc1e0f9cc5" aria-label="Источник — Free Mazda 6 Sedan 2011 AR/VR, LowPoly 3D Model" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by/4.0/" aria-label="Лицензия — Free Mazda 6 Sedan 2011 AR/VR, LowPoly 3D Model" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Седан у входа — процедурная модель команды BLOKS; фотографии автомобиля служили только референсом.</p>
+<h3>Текстуры, небо, мебель и город</h3>
+<p>Fabric 034 — ambientCG, CC0. Карты цвета, нормалей и шероховатости адаптированы для сукна. <a href="https://ambientcg.com/view?id=Fabric034" aria-label="Источник — Fabric 034" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Горизонт Калининграда — © OpenStreetMap contributors, ODbL. Контуры зданий преобразованы в профиль дальнего горизонта игры. <a href="https://www.openstreetmap.org/copyright" aria-label="Условия OSM — Горизонт Калининграда" target="_blank" rel="noopener noreferrer">Условия OSM</a></p>
+<h3>Фотографии в интерьере</h3>
+<p>Kaliningrad, Russia, Pregolya River, Kant Island and the Cathedral at night — Vasilii Martynov, CC BY-SA 4.0. Кадрировано, цвет скорректирован, изображение сжато; обработка распространяется на тех же условиях. <a href="https://commons.wikimedia.org/wiki/File:Kaliningrad,_Russia,_Pregolya_River,_Kant_Island_and_the_Cathedral_at_night.jpg" aria-label="Источник — Kaliningrad, Russia, Pregolya River, Kant Island and the Cathedral at night" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Лицензия — Kaliningrad, Russia, Pregolya River, Kant Island and the Cathedral at night" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Kaliningrad 05-2017 img07 Fishery Village — A.Savin, Wikipedia; Free Art License 1.3. Кадрировано, цвет скорректирован, изображение сжато; обработка распространяется под FAL. <a href="https://commons.wikimedia.org/wiki/File:Kaliningrad_05-2017_img07_Fishery_Village.jpg" aria-label="Источник — Kaliningrad 05-2017 img07 Fishery Village" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://artlibre.org/licence/lal/en/" aria-label="Лицензия — Kaliningrad 05-2017 img07 Fishery Village" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Kaliningrad Oktyabrskaya street 71-73 (00366) — Artyom Svetlov, 2025, CC BY 4.0. Кадрировано, цвет скорректирован, изображение сжато. <a href="https://commons.wikimedia.org/wiki/File:Kaliningrad_Oktyabrskaya_street_71-73_2025-05_00366.JPG" aria-label="Источник — Kaliningrad Oktyabrskaya street 71-73 (00366)" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by/4.0/" aria-label="Лицензия — Kaliningrad Oktyabrskaya street 71-73 (00366)" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Bridge Warden’s House (00365) — Artyom Svetlov, 2025, CC BY 4.0. Кадрировано, цвет скорректирован, изображение сжато. <a href="https://commons.wikimedia.org/wiki/File:Kaliningrad_Bridge_Warden%27s_House_2025-05_00365.JPG" aria-label="Источник — Bridge Warden’s House (00365)" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by/4.0/" aria-label="Лицензия — Bridge Warden’s House (00365)" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>Mike Tyson knocks down Tyrell Biggs (1987) — Bill Cramer / Wonderful Machine, CC BY-SA 4.0. Изменён размер и формат сжатия, лицензия сохранена. <a href="https://commons.wikimedia.org/wiki/File:Mike_tyson_knocks_out_tyrell_biggs.jpg" aria-label="Источник — Mike Tyson knocks down Tyrell Biggs (1987)" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Лицензия — Mike Tyson knocks down Tyrell Biggs (1987)" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<h3>Движок и шрифт</h3>
+<p>Three.js — © three.js authors, MIT. Используется как движок 3D-сцены. <a href="https://github.com/mrdoob/three.js" aria-label="Источник — Three.js" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Golos Text — © 2019 The Golos Text Project Authors, SIL OFL 1.1. Встроены кириллица и латиница. <a href="https://github.com/googlefonts/golos-text" aria-label="Источник — Golos Text" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<h3>Poly Haven · CC0</h3>
+<p>Карты материалов перекодированы, два HDRI сведены в ночное небо, мебель и реквизит оптимизированы. <a href="https://polyhaven.com/license" aria-label="Лицензия — Карты материалов перекодированы, два HDRI сведены в ночное небо, мебель и реквизит оптимизированы" target="_blank" rel="noopener noreferrer">Лицензия</a></p>
+<p>White Plaster 02 — Rob Tuytel · <a href="https://polyhaven.com/a/white_plaster_02" aria-label="Источник — White Plaster 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Black Oak Veneer — Jenelle van Heerden · <a href="https://polyhaven.com/a/black_oak_veneer" aria-label="Источник — Black Oak Veneer" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Laminate Floor 02 — Dario Barresi, Charlotte Baglioni · <a href="https://polyhaven.com/a/laminate_floor_02" aria-label="Источник — Laminate Floor 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Oak Veneer 01 — Jenelle van Heerden · <a href="https://polyhaven.com/a/oak_veneer_01" aria-label="Источник — Oak Veneer 01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Rough Linen — colormass, Rico Cilliers · <a href="https://polyhaven.com/a/rough_linen" aria-label="Источник — Rough Linen" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Leather White — Rob Tuytel · <a href="https://polyhaven.com/a/leather_white" aria-label="Источник — Leather White" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Asphalt 02 — Rob Tuytel · <a href="https://polyhaven.com/a/asphalt_02" aria-label="Источник — Asphalt 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Cobblestone Floor 01 — Rob Tuytel · <a href="https://polyhaven.com/a/cobblestone_floor_01" aria-label="Источник — Cobblestone Floor 01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Castle Brick 02 Red — Rob Tuytel · <a href="https://polyhaven.com/a/castle_brick_02_red" aria-label="Источник — Castle Brick 02 Red" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Grey Plaster 02 — Rob Tuytel · <a href="https://polyhaven.com/a/grey_plaster_02" aria-label="Источник — Grey Plaster 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Corrugated Iron 02 — Jenelle van Heerden, Sergej Majboroda · <a href="https://polyhaven.com/a/corrugated_iron_02" aria-label="Источник — Corrugated Iron 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Bark Willow — Dario Barresi, Dimitrios Savva · <a href="https://polyhaven.com/a/bark_willow" aria-label="Источник — Bark Willow" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Grey Roof Tiles 02 — Rob Tuytel · <a href="https://polyhaven.com/a/grey_roof_tiles_02" aria-label="Источник — Grey Roof Tiles 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Granite Tile 02 — Charlotte Baglioni · <a href="https://polyhaven.com/a/granite_tile_02" aria-label="Источник — Granite Tile 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Qwantani Night (Pure Sky) — Greg Zaal, Jarod Guest · <a href="https://polyhaven.com/a/qwantani_night_puresky" aria-label="Источник — Qwantani Night (Pure Sky)" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Kloppenheim 06 (Pure Sky) — Greg Zaal, Jarod Guest · <a href="https://polyhaven.com/a/kloppenheim_06_puresky" aria-label="Источник — Kloppenheim 06 (Pure Sky)" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Potted Plant 04 — James Ray Cock · <a href="https://polyhaven.com/a/potted_plant_04" aria-label="Источник — Potted Plant 04" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Classic Laptop — Arrangemonk · <a href="https://polyhaven.com/a/classic_laptop" aria-label="Источник — Classic Laptop" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Desk Lamp Arm 01 — Yann Kervran, Kuutti Siitonen · <a href="https://polyhaven.com/a/desk_lamp_arm_01" aria-label="Источник — Desk Lamp Arm 01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Painted Wooden Bench — Kirill Sannikov · <a href="https://polyhaven.com/a/painted_wooden_bench" aria-label="Источник — Painted Wooden Bench" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Street Lamp 01 — Josh Dean · <a href="https://polyhaven.com/a/street_lamp_01" aria-label="Источник — Street Lamp 01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Metal Trash Can — GurJas Studios · <a href="https://polyhaven.com/a/metal_trash_can" aria-label="Источник — Metal Trash Can" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Dining Chair 02 — James Ray Cock · <a href="https://polyhaven.com/a/dining_chair_02" aria-label="Источник — Dining Chair 02" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Wall Clock — PierreB3D · <a href="https://polyhaven.com/a/wall_clock" aria-label="Источник — Wall Clock" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Korean Fire Extinguisher 01 — UM JOORIN · <a href="https://polyhaven.com/a/korean_fire_extinguisher_01" aria-label="Источник — Korean Fire Extinguisher 01" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Vintage Electric Kettle — SV Garip · <a href="https://polyhaven.com/a/vintage_electric_kettle" aria-label="Источник — Vintage Electric Kettle" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Trashbag — Benny Weimer · <a href="https://polyhaven.com/a/trashbag" aria-label="Источник — Trashbag" target="_blank" rel="noopener noreferrer">Источник</a></p>
+<p>Water Manhole Cover — Raunox · <a href="https://polyhaven.com/a/water_manhole_cover" aria-label="Источник — Water Manhole Cover" target="_blank" rel="noopener noreferrer">Источник</a></p><details><summary>Полные уведомления лицензий</summary><pre>Microsoft Rocketbox Avatar Library
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Golos Text
+Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details></div>
+    </dialog>
+    <script>
+      (() => {
+        const panel = document.getElementById('credits')
+        const open = document.getElementById('openCredits')
+        open.addEventListener('click', () => {
+          if (!panel.open) panel.showModal()
+        })
+        panel.addEventListener('click', (event) => {
+          if (event.target !== panel) return
+          const b = panel.getBoundingClientRect()
+          if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) panel.close()
+        })
+        panel.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') event.stopPropagation()
+        })
+        panel.addEventListener('close', () => open.focus({ preventScroll: true }))
+      })()
+    </script>
     <noscript>Для запуска игры нужен JavaScript.</noscript>
-<script>(()=>{var L=["low","med","high","ultra"];function M({touch:n,width:a,height:o,gpu:c}){return L.includes(c)?c:n&&Math.min(a,o)<=740?"low":"med"}function E({search:n,storage:a,touch:o,width:c,height:s}){let i=new URLSearchParams(n).get("gpu"),l=null;try{l=a()?.getItem("bloks-gpu-tier")}catch{}return M({touch:o,width:c,height:s,gpu:L.includes(i)?i:l})}(()=>{let n=document.getElementById("play"),a=document.getElementById("playLabel"),o=document.getElementById("menuTools"),c=[n,...o.querySelectorAll("button:not([data-gpu])")],s=[...o.querySelectorAll("button[data-gpu]")],i="./game.999cd493638ecd75.js",l="./game-low.84b334cb0aa98e4c.js",u=null,d=!1;function f(t){if(d||t.repeat||t.altKey||t.ctrlKey||t.metaKey||t.shiftKey)return;let e={KeyB:"openNotes",KeyL:"openNotes",KeyM:"menuMap",KeyV:"menuSound"}[t.code],r=e&&document.getElementById(e);!r||t.target?.closest?.("a, input, textarea, select, [contenteditable]")||(t.preventDefault(),r.click())}window.addEventListener("keydown",f);let y=()=>E({search:window.location.search,storage:()=>localStorage,touch:matchMedia("(pointer:coarse)").matches,width:innerWidth,height:innerHeight});function p(){let t=y();for(let e of s)e.setAttribute("aria-pressed",String(e.dataset.gpu===t))}function g(t){if(d)return;let e=t.currentTarget.dataset.gpu,r=new URL(window.location.href);r.searchParams.set("gpu",e),history.replaceState(history.state,"",r);try{localStorage.setItem("bloks-gpu-tier",e)}catch{}p()}for(let t of s)t.addEventListener("click",g);p();function _(){d=!1,n.disabled=!1,o.inert=!1;for(let t of c)t.addEventListener("click",w,{once:!0})}function w(t){let e=t.currentTarget===n&&u?u:t.currentTarget;u=null,d=!0;for(let h of c)h.removeEventListener("click",w);n.disabled=!0,o.inert=!0,a.textContent="\u0421\u043A\u0430\u0447\u0438\u0432\u0430\u0435\u043C \u0438\u0433\u0440\u0443\u2026";let r=()=>{window.removeEventListener("keydown",f);for(let h of s)h.removeEventListener("click",g);document.hidden&&e===n||e.click()};window.addEventListener("bloks:boot-ready",r,{once:!0});let m=document.createElement("script"),b=y();window.__bloksQuality=b,m.src=b==="low"?l:i,m.addEventListener("error",()=>{window.removeEventListener("bloks:boot-ready",r),m.remove(),u=e,a.textContent="\u041D\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043B\u043E\u0441\u044C \xB7 \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",_()},{once:!0}),document.head.append(m)}_()})();})();
+<script>(()=>{var L=["low","med","high","ultra"];function M({touch:n,width:a,height:o,gpu:c}){return L.includes(c)?c:n&&Math.min(a,o)<=740?"low":"med"}function E({search:n,storage:a,touch:o,width:c,height:s}){let i=new URLSearchParams(n).get("gpu"),l=null;try{l=a()?.getItem("bloks-gpu-tier")}catch{}return M({touch:o,width:c,height:s,gpu:L.includes(i)?i:l})}(()=>{let n=document.getElementById("play"),a=document.getElementById("playLabel"),o=document.getElementById("menuTools"),c=[n,...o.querySelectorAll("button:not([data-gpu])")],s=[...o.querySelectorAll("button[data-gpu]")],i="./game.a7028bbb8fb8d067.js",l="./game-low.93a8a54c4b9cecdb.js",u=null,d=!1;function f(t){if(d||t.repeat||t.altKey||t.ctrlKey||t.metaKey||t.shiftKey)return;let e={KeyB:"openNotes",KeyL:"openNotes",KeyM:"menuMap",KeyV:"menuSound"}[t.code],r=e&&document.getElementById(e);!r||t.target?.closest?.("a, input, textarea, select, [contenteditable]")||(t.preventDefault(),r.click())}window.addEventListener("keydown",f);let y=()=>E({search:window.location.search,storage:()=>localStorage,touch:matchMedia("(pointer:coarse)").matches,width:innerWidth,height:innerHeight});function p(){let t=y();for(let e of s)e.setAttribute("aria-pressed",String(e.dataset.gpu===t))}function g(t){if(d)return;let e=t.currentTarget.dataset.gpu,r=new URL(window.location.href);r.searchParams.set("gpu",e),history.replaceState(history.state,"",r);try{localStorage.setItem("bloks-gpu-tier",e)}catch{}p()}for(let t of s)t.addEventListener("click",g);p();function _(){d=!1,n.disabled=!1,o.inert=!1;for(let t of c)t.addEventListener("click",w,{once:!0})}function w(t){let e=t.currentTarget===n&&u?u:t.currentTarget;u=null,d=!0;for(let h of c)h.removeEventListener("click",w);n.disabled=!0,o.inert=!0,a.textContent="\u0421\u043A\u0430\u0447\u0438\u0432\u0430\u0435\u043C \u0438\u0433\u0440\u0443\u2026";let r=()=>{window.removeEventListener("keydown",f);for(let h of s)h.removeEventListener("click",g);document.hidden&&e===n||e.click()};window.addEventListener("bloks:boot-ready",r,{once:!0});let m=document.createElement("script"),b=y();window.__bloksQuality=b,m.src=b==="low"?l:i,m.addEventListener("error",()=>{window.removeEventListener("bloks:boot-ready",r),m.remove(),u=e,a.textContent="\u041D\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043B\u043E\u0441\u044C \xB7 \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",_()},{once:!0}),document.head.append(m)}_()})();})();
 </script>
   </body>
 </html>
