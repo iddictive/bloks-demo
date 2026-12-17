@@ -36,8 +36,14 @@
           Arial,
           sans-serif;
         color: var(--ink);
-        user-select: none;
       }
+      #scene, #walk, #poker, #vista {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #walk button, #vista button, #poker button { touch-action: manipulation; }
+      #use { touch-action: none; }
       #officeCover {
         position: fixed;
         inset: 0;
@@ -51,14 +57,15 @@
         visibility: hidden;
       }
       @media (max-width: 670px) and (orientation: portrait) {
+        :root { --start-cover: min(46svh, 104vw); }
         #officeCover {
           left: 0;
           width: 100%;
-          height: 44vh;
-          object-position: center 62%;
+          height: var(--start-cover);
+          object-position: 52% 50%;
         }
       }
-      @media (max-height: 480px) {
+      @media (max-height: 480px) and (orientation: landscape) {
         #officeCover {
           left: clamp(360px, 51vw, 460px);
           width: calc(100% - clamp(360px, 51vw, 460px));
@@ -257,6 +264,50 @@
         width: 27px;
         height: 24px;
       }
+      #bootCount { display: none; }
+      #start #play[data-boot] { position: relative; overflow: hidden; }
+      #play[data-boot] svg { display: none; }
+      #play[data-boot] #bootCount {
+        display: block;
+        flex: none;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        opacity: .85;
+      }
+      #play[data-boot] #playLabel::after {
+        content: '…';
+        display: inline-block;
+        overflow: hidden;
+        width: 1em;
+        vertical-align: bottom;
+        animation: bootDots 1.2s steps(3, end) infinite;
+      }
+      #play[data-boot]::before, #play[data-boot]::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        pointer-events: none;
+      }
+      #play[data-boot]::before {
+        width: calc(100% * var(--boot-stage) / var(--boot-count));
+        background: currentColor;
+        opacity: .55;
+      }
+      #play[data-boot]::after {
+        left: calc(100% * var(--boot-stage) / var(--boot-count));
+        width: calc(100% / var(--boot-count));
+        background: currentColor;
+        opacity: .75;
+        transform-origin: 0 50%;
+        animation: bootSegment 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes bootDots { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      @keyframes bootSegment { from { transform: scaleX(.25); opacity: .36; } to { transform: scaleX(.9); } }
+      @media (prefers-reduced-motion: reduce) {
+        #play[data-boot]::after, #play[data-boot] #playLabel::after { animation: none; }
+      }
       #menuTools {
         display: grid;
         gap: 1px;
@@ -334,14 +385,6 @@
         font-size: 13px;
         color: var(--menu-sub);
         line-height: 1.35;
-      }
-      #keys .skyCredit {
-        grid-column: 1 / -1;
-        justify-self: start;
-        font-size: 11px;
-        color: inherit;
-        text-decoration-color: #817b6b56;
-        pointer-events: auto;
       }
       #keys span {
         white-space: nowrap;
@@ -449,6 +492,97 @@
           width: 16px;
         }
       }
+      .start-links { grid-column: 1 / -1; display: flex; align-items: center; }
+      #start .start-links button {
+        display: inline-flex; align-items: center;
+        min-height: 44px; padding: 0;
+        font: 500 12px/1.3 Golos, Arial, sans-serif;
+        color: var(--menu-sub);
+      }
+      #start .start-links button { text-decoration: underline; text-underline-offset: .2em; }
+
+      @media (max-width: 670px) and (orientation: portrait) {
+        /* Both edges share the same divider. Only the paper can scroll;
+           a longer Russian label or safe area cannot cover the artwork. */
+        #start:not([data-paused]) {
+          top: var(--start-cover); bottom: 0; width: 100%; height: auto;
+          min-height: 0; max-height: none; justify-content: flex-start;
+          gap: 9px; padding: 9px max(16px, env(safe-area-inset-right))
+            max(6px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+          overscroll-behavior-y: contain;
+        }
+      }
+      @media (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
+        :root { --start-cover-side: clamp(310px, 51vw, 460px); }
+        #officeCover { left: var(--start-cover-side); width: calc(100% - var(--start-cover-side)); }
+        #start:not([data-paused]) {
+          width: var(--start-cover-side); justify-content: flex-start; gap: 8px;
+          padding: max(8px, env(safe-area-inset-top)) 14px max(6px, env(safe-area-inset-bottom))
+            max(14px, env(safe-area-inset-left));
+          overscroll-behavior-y: contain;
+        }
+      }
+      @media (max-width: 670px) and (orientation: portrait),
+             (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
+        #start:not([data-paused]) .masthead { min-height: 44px; }
+        #start:not([data-paused]) #brand { width: 72px; }
+        #start:not([data-paused]) .address { font-size: 12px; line-height: 1.2; }
+        #start:not([data-paused]) .address span { font-size: 11px; }
+        #start:not([data-paused]) #title { font-size: clamp(31px, 9vw, 40px); }
+        #start:not([data-paused]) #intro {
+          font-size: 14px; line-height: 1.32; margin: 4px 0 10px;
+        }
+        #start:not([data-paused]) #play { min-height: 48px; padding: 9px 14px; font-size: 17px; }
+        #start:not([data-paused]) #playLabel { white-space: normal; }
+        #start:not([data-paused]) #menuTools {
+          display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0 8px; margin: 2px 0 0;
+        }
+        #start:not([data-paused]) #menuTools button { min-height: 44px; padding: 5px 0; font-size: 14px; gap: 8px; }
+        #start:not([data-paused]) #menuTools button svg { width: 17px; height: 17px; }
+        #start:not([data-paused]) #menuSound { order: 1; }
+        #start:not([data-paused]) #menuQuality {
+          order: 2; grid-column: 1 / -1;
+          display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 9px;
+          padding: 2px 0 0; margin: 0;
+        }
+        #start:not([data-paused]) #menuQuality .q-row {
+          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
+        }
+        #start:not([data-paused]) #menuQuality button.q-btn {
+          min-height: 44px; justify-content: center; font-size: 12px;
+        }
+        #start:not([data-paused]) #keys { flex: none; line-height: 1.22; font-size: 12px; }
+      }
+      @media (max-width: 355px) and (orientation: portrait) {
+        #start:not([data-paused]) #menuQuality { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      /* Credits keeps the same paper / ink surface as the launcher. */
+      #credits {
+        width: min(39rem, calc(100% - 28px));
+        max-height: min(78svh, 42rem);
+        max-height: min(78svh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px), 42rem);
+        padding: 0; border: 0; border-radius: var(--radius);
+        background: var(--menu-paper); color: var(--menu-ink);
+        color-scheme: light; box-shadow: var(--shade);
+      }
+      #credits::backdrop { background: var(--scene-dim); }
+      #credits[open] { display: flex; flex-direction: column; overflow: hidden; }
+      #creditsHeader { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 9px 16px; }
+      #creditsHeader h2 { margin: 0; font-size: clamp(18px, 4.6vw, 24px); line-height: 1.15; }
+      #creditsHeader button { background: none; color: inherit; padding-inline: 6px; }
+      #credits button:focus-visible, #credits a:focus-visible { outline-color: var(--menu-ink); }
+      #creditsBody {
+        border-top: 1px solid #16171a18; overflow: auto; min-height: 0; overscroll-behavior: contain;
+        padding: 11px 16px 21px; touch-action: pan-y; font-size: 14px;
+      }
+      #creditsBody h3 { font-size: 15px; margin: 15px 0 4px; }
+      #creditsBody p { margin: 0 0 8px; }
+      #creditsBody a { color: inherit; text-decoration-color: var(--menu-sub); }
+      #creditsBody details { padding: 10px 0 0; }
+      #creditsBody pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+
       /* Walk and seated games share one scene UI. Paper surfaces retain dark ink. */
       #walk, #poker {
         color: var(--ink);
