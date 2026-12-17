@@ -132,7 +132,7 @@
           <span id="vistaMeta">380 м · СЗ · фахверковая набережная Преголи</span>
         </div>
         <div id="vistaControls">
-          <button data-bearing="336" data-vx="-1.5" data-vz="6.25" data-vy="5.3" data-pitch="0.09">Маяк · Рыбная деревня</button>
+          <button data-bearing="339" data-vx="-1.5" data-vz="6.25" data-vy="5.3" data-pitch="0.18">Маяк · Рыбная деревня</button>
           <button data-bearing="3" data-vx="-1.5" data-vz="6.8" data-vy="5.3" data-pitch="0.10">Кафедральный собор</button>
           <button data-bearing="25" data-vx="-1.5" data-vz="7.6" data-vy="3.7" data-pitch="0.10">Высокий мост · Домик</button>
           <button data-bearing="273" data-vx="48.55" data-vz="3.65" data-vy="2.4" data-pitch="-0.02">Трамвай · Октябрьская</button>
@@ -148,7 +148,7 @@
   const label = document.getElementById('playLabel')
   const tools = document.getElementById('menuTools')
   const controls = [play, ...tools.querySelectorAll('button')]
-  const runtime = './game.9f48d0a1407ce270.js'
+  const runtime = './game.de8caa902d865df4.js'
   let retryAction = null
   let loading = false
   function shortcut(event) {
@@ -176,6 +176,7 @@
     label.textContent = 'Скачиваем игру…'
     const replay = () => {
       window.removeEventListener('keydown',shortcut)
+      if (document.hidden && requested === play) return
       requested.click()
     }
     // Listen before loading: cached runtime may run before the next paint.
