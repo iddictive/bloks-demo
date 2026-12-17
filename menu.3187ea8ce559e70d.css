@@ -36,8 +36,14 @@
           Arial,
           sans-serif;
         color: var(--ink);
-        user-select: none;
       }
+      #scene, #walk, #poker, #vista {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #walk button, #vista button, #poker button { touch-action: manipulation; }
+      #use { touch-action: none; }
       #officeCover {
         position: fixed;
         inset: 0;
@@ -71,24 +77,6 @@
       }
       #play:disabled svg {
         display: none;
-      }
-      #play:disabled:after {
-        content: '';
-        flex: none;
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        border: 2px solid #eee5;
-        border-top-color: white;
-        animation: load 1s linear infinite;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #play:disabled:after { animation: none; }
-      }
-      @keyframes load {
-        to {
-          transform: rotate(1turn);
-        }
       }
       #keys #touchKeys {
         display: none;
@@ -257,6 +245,47 @@
       #start #play svg {
         width: 27px;
         height: 24px;
+      }
+      #bootCount { display: none; }
+      #start #play[data-boot] { position: relative; overflow: hidden; }
+      #play[data-boot] svg { display: none; }
+      #play[data-boot] #bootCount {
+        display: block;
+        flex: none;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        opacity: .85;
+      }
+      #play[data-boot] #playLabel::after {
+        content: '…';
+        display: inline-block;
+        overflow: hidden;
+        width: 1em;
+        vertical-align: bottom;
+        animation: bootDots 1.2s steps(3, end) infinite;
+      }
+      #play[data-boot]::before, #play[data-boot]::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        pointer-events: none;
+      }
+      #play[data-boot]::before {
+        width: calc(100% * var(--boot-stage) / var(--boot-count));
+        background: currentColor;
+        opacity: .55;
+      }
+      #play[data-boot]::after {
+        left: calc(100% * var(--boot-stage) / var(--boot-count));
+        width: calc(100% / var(--boot-count));
+        background: currentColor;
+        opacity: .8;
+      }
+      @keyframes bootDots { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        #play[data-boot] #playLabel::after { animation: none; }
       }
       #menuTools {
         display: grid;
