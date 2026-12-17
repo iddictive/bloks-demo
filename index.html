@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>BLOKS — До флопа</title>
+    <link rel="canonical" href="https://iddictive.github.io/bloks-demo/" />
+    <meta name="description" content="Интерактивная прогулка по офису BLOKS. Разнеси счета по кабинетам, сыграй в покер." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="BLOKS" />
+    <meta property="og:title" content="BLOKS — До флопа" />
+    <meta property="og:description" content="Интерактивная прогулка по офису BLOKS. Разнеси счета по кабинетам, сыграй в покер." />
+    <meta property="og:url" content="https://iddictive.github.io/bloks-demo/" />
+    <meta property="og:image" content="https://iddictive.github.io/bloks-demo/share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Холл офиса с неоновой вывеской BLOKS и синей лестницей" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BLOKS — До флопа" />
+    <meta name="twitter:description" content="Интерактивная прогулка по офису BLOKS. Разнеси счета по кабинетам, сыграй в покер." />
+    <meta name="twitter:image" content="https://iddictive.github.io/bloks-demo/share.jpg" />
+    <meta name="twitter:image:alt" content="Холл офиса с неоновой вывеской BLOKS и синей лестницей" />
+    <link rel="stylesheet" href="./menu.c949210aa45dbff8.css" />
+  </head>
+  <body>
+    <img src="./menu.265147574589290a.jpg" id="officeCover" alt="" fetchpriority="high" />
+    <canvas id="scene"></canvas>
+    
+    <section id="start" aria-labelledby="title">
+      <div class="masthead">
+        <img id="brand" src="./logo.a850719616a9df8c.svg" alt="BLOKS" width="190" height="84" />
+        <a class="address" href="https://yandex.com/maps/org/bloks/7499475096/" target="_blank" rel="noopener noreferrer" aria-label="BLOKS, Октябрьская, 71, 4,8 из 5. Открыть Яндекс Карты">
+          Октябрьская, 71 <span>Калининград · ★ 4,8 ↗</span>
+        </a>
+      </div>
+      <div class="menu">
+        <h1 id="title">До флопа</h1>
+        <p id="intro">Разнесите счета по 12 кабинетам на втором этаже. Включите кофемашину и кулер. Кухня №18 и покерная №19 на втором этаже перед конференц-залом.</p>
+        <button id="play" disabled>
+          <span id="playLabel" aria-live="polite">Начать смену</span
+          ><svg aria-hidden="true" viewBox="0 0 27 24"><path d="M2 12h22m-8-8 8 8-8 8" /></svg>
+        </button>
+        <div id="menuTools" inert>
+          
+          <button id="menuMap">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" /></svg
+            >План этажей
+          </button>
+          <button id="menuSound" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 9v6h4l5 5V4L7 9Z" />
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+              <path class="off" d="m16 9 6 6m0-6-6 6" /></svg
+            ><span id="soundLabel">Звук включён</span>
+          </button>
+        </div>
+      </div>
+      <div id="keys">
+        <span><kbd>WASD</kbd>Идти</span><span><kbd>Shift</kbd>Бежать</span><span><kbd>Мышь</kbd>Обзор</span
+        ><span><kbd>E</kbd>Действие</span><span id="touchKeys">Слева ходьба, справа обзор.</span>
+        <a class="skyCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Горизонт: © OpenStreetMap</a>
+      </div>
+    </section>
+    <section id="walk" hidden>
+      <div id="job">
+        <b id="place"></b><b id="placeShort" aria-hidden="true"></b>
+        <div id="jobs"></div>
+      </div>
+      <div id="tools">
+        
+        <button id="mapButton" aria-label="План этажей" title="План этажей"><span class="toolText">План M</span><svg class="compactIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg></button
+        ><button id="mute">Звук вкл. V</button
+        ><button id="pause" aria-label="Пауза" title="Пауза"><span class="toolText">Ⅱ</span><svg class="compactIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
+      </div>
+      <div id="dot"></div>
+      
+      
+      <button id="use" hidden><kbd aria-hidden="true">E</kbd><span id="useAction"></span></button>
+      <div id="message" hidden></div>
+      <div id="stick"><div id="knob"></div></div>
+    </section>
+    <div id="reviewWorkspace" hidden>
+      <div id="reviewPanel" role="region" aria-label="План этажей">
+        <div id="reviewHeader">
+          <div id="reviewTabs" role="tablist" aria-label="План этажей">
+            <button id="reviewPlan" role="tab" aria-controls="plans" aria-selected="false" tabindex="-1">План</button>
+            
+          </div>
+          
+          <button id="closeNotes" aria-label="Закрыть план этажей">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+    <section id="plans" hidden role="tabpanel" aria-labelledby="reviewPlan">
+      <div id="mapView" tabindex="0" aria-label="Прокручиваемый план двух этажей">
+        <div id="mapSheet">
+          <canvas id="map" width="1600" height="886" aria-label="План этажей офиса"></canvas>
+          
+        </div>
+      </div>
+      <p id="planGesture">Сдвиньте план вбок, чтобы увидеть весь этаж.</p>
+    </section>
+    
+      </div>
+    </div>
+    <section id="poker" hidden>
+      <div id="pokerHead"><b id="street"></b><button id="leave">Встать из-за стола</button></div>
+      <div id="rivals"></div>
+      <div id="pokerResult" role="status" aria-atomic="true" hidden>
+        <strong id="pokerResultHeadline"></strong>
+        <span id="pokerResultAside"></span>
+      </div>
+      <div id="betting">
+        <div id="outcome"></div>
+        <div class="cards" id="board"></div>
+        <div id="hand"></div>
+        <div id="actions"></div>
+      </div>
+    </section>
+    <section id="vista" hidden aria-label="Панорама Калининграда">
+      <div id="vistaHead">
+        <span id="vistaCompass">288° ЗСЗ  ·  2.0×</span>
+        <button id="vistaLeave">Отойти</button>
+      </div>
+      <div id="vistaReticle" aria-hidden="true"></div>
+      <div id="vistaCard">
+        <div id="vistaInfo" role="status" aria-live="polite">
+          <strong id="vistaTitle">Рыбная деревня и башня «Маяк»</strong>
+          <span id="vistaMeta">380 м · СЗ · фахверковая набережная Преголи</span>
+        </div>
+        <div id="vistaControls">
+          <button data-bearing="336" data-vx="-1.5" data-vz="6.25" data-vy="5.3" data-pitch="0.09">Маяк · Рыбная деревня</button>
+          <button data-bearing="3" data-vx="-1.5" data-vz="6.8" data-vy="5.3" data-pitch="0.10">Кафедральный собор</button>
+          <button data-bearing="25" data-vx="-1.5" data-vz="7.6" data-vy="3.7" data-pitch="0.10">Высокий мост · Домик</button>
+          <button data-bearing="273" data-vx="48.55" data-vz="3.65" data-vy="2.4" data-pitch="-0.02">Трамвай · Октябрьская</button>
+          <button id="vistaZoomOut" aria-label="Отдалить">−</button>
+          <button id="vistaZoomIn" aria-label="Приблизить">+</button>
+        </div>
+      </div>
+    </section>
+    <noscript>Для запуска игры нужен JavaScript.</noscript>
+<script>// Progressive enhancement of the real menu. No user-agent detection or redirect.
+(() => {
+  const play = document.getElementById('play')
+  const label = document.getElementById('playLabel')
+  const tools = document.getElementById('menuTools')
+  const controls = [play, ...tools.querySelectorAll('button')]
+  const runtime = './game.470e517565aef2d4.js'
+  let retryAction = null
+  let loading = false
+  function shortcut(event) {
+    if (loading || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const control = { KeyB:'openNotes', KeyL:'openNotes', KeyM:'menuMap', KeyV:'menuSound' }[event.code]
+    const button = control && document.getElementById(control)
+    if (!button || event.target?.closest?.('a, input, textarea, select, [contenteditable]')) return
+    event.preventDefault()
+    button.click()
+  }
+  window.addEventListener('keydown',shortcut)
+  function arm() {
+    loading = false
+    play.disabled = false
+    tools.inert = false
+    for (const e of controls) e.addEventListener('click', begin, { once: true })
+  }
+  function begin(event) {
+    const requested = event.currentTarget === play && retryAction ? retryAction : event.currentTarget
+    retryAction = null
+    loading = true
+    for (const e of controls) e.removeEventListener('click', begin)
+    play.disabled = true
+    tools.inert = true
+    label.textContent = 'Скачиваем игру…'
+    const replay = () => {
+      window.removeEventListener('keydown',shortcut)
+      requested.click()
+    }
+    // Listen before loading: cached runtime may run before the next paint.
+    window.addEventListener('bloks:boot-ready', replay, { once: true })
+    const script = document.createElement('script')
+    script.src = runtime
+    script.addEventListener('error', () => {
+      window.removeEventListener('bloks:boot-ready', replay)
+      script.remove()
+      retryAction = requested
+      label.textContent = 'Не загрузилось · Повторить'
+      arm()
+    }, { once: true })
+    document.head.append(script)
+  }
+  arm()
+})()
+</script>
+  </body>
+</html>
